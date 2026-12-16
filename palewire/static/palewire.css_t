@@ -693,9 +693,34 @@ div.footer {
     }
 }
 
+/* API reference (autodoc) objects: classes, functions, methods, attributes, etc. */
+dl.py,
 dl.function,
 dl.class {
-    margin: 1em 0;
+    margin: 1.5em 0;
+}
+
+/* The signature line gets the same box as a code block. */
+dl.py > dt,
+dl.function > dt,
+dl.class > dt {
+    position: relative;
+    margin: 0 0 0.75em 0;
+    padding: 8px 12px;
+    background-color: #f8f8f8;
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
+    font-family: {{ theme_code_font_family }};
+    font-size: {{ theme_code_font_size }};
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+@media (max-width: 875px) {
+    dl.py > dt,
+    dl.function > dt,
+    dl.class > dt {
+        font-size: 0.85em;
+    }
 }
 
 .sig-name,
@@ -706,26 +731,116 @@ dl.class {
     font-weight: 700;
 }
 
-dl.function dd,
-dl.class dd {
-    padding-left: 8px;
+/* Everything but the name stays light so the name stands out. */
+.sig-prename,
+.sig-paren,
+.sig-param,
+.sig-param .n,
+.sig-param .o,
+.sig-param .default_value,
+.sig-return,
+em.property {
+    font-family: {{ theme_code_font_family }};
+    font-weight: 400;
 }
 
+.sig-prename {
+    color: {{ theme_dar_gray }};
+}
+
+em.property,
+.sig-param .default_value {
+    font-style: normal;
+    color: {{ theme_dar_gray }};
+}
+
+/* Keep long parameter lists readable. */
+dl.py > dt em.sig-param {
+    font-style: normal;
+}
+
+dl.py > dt .viewcode-link,
+dl.py > dt .headerlink {
+    font-family: {{ theme_font_family }};
+    font-size: 0.8em;
+}
+
+/* The description sits under the signature, indented with a rule. */
+dl.py > dd,
+dl.function > dd,
+dl.class > dd {
+    margin: 0 0 0 12px;
+    padding-left: 16px;
+    border-left: 2px solid #e5e5e5;
+}
+
+/* Methods and attributes inside a class do not stack heavy boxes. */
+dl.py dl.py {
+    margin: 1.25em 0;
+}
+
+dl.py > dd > p:first-child {
+    margin-top: 0;
+}
+
+dl.py strong,
 dl.function strong,
 dl.class strong {
     font-family: {{ theme_code_font_family }};
     font-weight: 700;
 }
 
+dl.py em,
 dl.function em,
 dl.class em {
     font-family: {{ theme_code_font_family }};
     font-style: italic;
 }
 
+dl.py .rubric,
 dl.function .rubric,
 dl.class .rubric {
     margin-bottom: 2px;
+}
+
+/* Parameters, Returns and Raises */
+dl.field-list {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.4em 1em;
+    margin: 1em 0;
+}
+
+dl.field-list > dt {
+    font-size: 0.8em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: {{ theme_dar_gray }};
+    padding-top: 0.25em;
+}
+
+dl.field-list > dd {
+    margin: 0;
+}
+
+dl.field-list > dd > p,
+dl.field-list > dd > ul {
+    margin: 0 0 0.4em 0;
+}
+
+dl.field-list > dd ul {
+    padding-left: 0;
+    list-style: none;
+}
+
+@media (max-width: 550px) {
+    dl.field-list {
+        display: block;
+    }
+    dl.field-list > dt {
+        margin-top: 0.75em;
+    }
 }
 
 .table-container {
