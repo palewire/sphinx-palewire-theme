@@ -80,6 +80,74 @@ class ThemeLayoutTests(unittest.TestCase):
         self.assertIn('href="https://palewi.re/guides/"', page)
 
 
+class ThemeApiReferenceTests(unittest.TestCase):
+    """Verify autodoc objects render and pick up the theme's API styles."""
+
+    def test_autodoc_objects_get_signature_and_field_list_styles(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            project_directory = Path(temporary_directory)
+            (project_directory / "conf.py").write_text(
+                "\n".join(
+                    [
+                        "import sys",
+                        "from pathlib import Path",
+                        "sys.path.insert(0, str(Path(__file__).parent))",
+                        f"html_theme_path = [{str(REPOSITORY_ROOT)!r}]",
+                        'html_theme = "palewire"',
+                        'extensions = ["sphinx.ext.autodoc", "sphinx.ext.napoleon"]',
+                    ]
+                )
+            )
+            (project_directory / "example.py").write_text(
+                "\n".join(
+                    [
+                        "class Loader:",
+                        '    """Load a file."""',
+                        "",
+                        "    def save(self, silent: bool = False) -> int:",
+                        '        """Save the file.',
+                        "",
+                        "        Args:",
+                        "            silent: Whether to hide messages.",
+                        "",
+                        "        Returns:",
+                        "            The number of rows saved.",
+                        '        """',
+                        "        return 0",
+                    ]
+                )
+            )
+            (project_directory / "index.rst").write_text(
+                "API\n===\n\n.. autoclass:: example.Loader\n   :members:\n"
+            )
+            output_directory = project_directory / "_build"
+
+            subprocess.run(
+                [
+                    sys.executable,
+                    "-m",
+                    "sphinx",
+                    "-W",
+                    "-b",
+                    "html",
+                    str(project_directory),
+                    str(output_directory),
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+
+            page = (output_directory / "index.html").read_text()
+            stylesheet = (output_directory / "_static" / "palewire.css").read_text()
+
+        self.assertIn('<dl class="py class">', page)
+        self.assertIn('<dl class="py method">', page)
+        self.assertIn('<dl class="field-list simple">', page)
+        self.assertIn("dl.py > dt", stylesheet)
+        self.assertIn("dl.field-list", stylesheet)
+
+
 class ThemeInitializerTests(unittest.TestCase):
     """Verify the starter configuration command."""
 
