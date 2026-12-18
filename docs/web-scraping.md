@@ -12,7 +12,7 @@ The scraper will use Python's [BeautifulSoup](http://www.crummy.com/software/Bea
 
 We'll also use the [Requests library](http://docs.python-requests.org/en/latest/) to open the URL, download the HTML and pass it to BeautifulSoup.
 
-Since they are not included in Python's standard library, we'll first need to install them using `pip`, a command-line tool that can grab open-source libraries off the web. If you don't have it installed, you'll need to follow the prequisite instructions for {ref}`command-line-pip`.
+Since they are not included in Python's standard library, we'll first need to install them using `pip`, a command-line tool that can grab open-source libraries off the web. If you don't have it installed, you'll need to follow the prerequisite instructions for {ref}`command-line-pip`.
 
 In OSX or Linux try this:
 
@@ -72,7 +72,7 @@ There are many ways to grab content from HTML, and every page you scrape data fr
 
 At this stage, your job is to find a pattern or identifier in the code for the elements you'd like to extract, which we will then give as instructions to our Python code.
 
-In the best cases, you can extract content by using the `id` or `class` already assigned to the element you'd like to extract. An 'id' is intended to act as the unique identifer a specific item on a page. A 'class' is used to label a
+In the best cases, you can extract content by using the `id` or `class` already assigned to the element you'd like to extract. An 'id' is intended to act as the unique identifier a specific item on a page. A 'class' is used to label a
 specific type of item on a page. So, there maybe may instances of a class on a page.
 
 On Boone County's page, there is only table in the HTML's `body` tag. The table is identified by a class.
@@ -299,7 +299,7 @@ Save and rerun the script. You should see a big bunch of data dumped out into th
 python scrape.py
 ```
 
-To write that list out to a comma-delimited file, we need to import Python's built-in `csv` module at the top of the file. Then, at the botton, we will create a new file, hand it off to the `csv` module, and then lead on a handy tool it has called `writerows` to dump out our list of lists.
+To write that list out to a comma-delimited file, we need to import Python's built-in `csv` module at the top of the file. Then, at the bottom, we will create a new file, hand it off to the `csv` module, and then lead on a handy tool it has called `writerows` to dump out our list of lists.
 
 ```{code-block} python
 :emphasize-lines: 1,20-22
@@ -344,7 +344,7 @@ There is still one obvious problem though. There are no headers!
 
 Here's why. If you go back and look closely, our script is only looping through lists of `<td>` tags found within each row. Fun fact: Header tags in HTML tables are often wrapped in the slightly different `<th>` tag. Look back at the source of the Boone County page and you'll see that's what exactly they do.
 
-But rather than bend over backwords to dig them out of the page, let's try something a little different. Since we know what the headers are, we can just write them out ourselves before we write the rest of the file.
+But rather than bend over backwards to dig them out of the page, let's try something a little different. Since we know what the headers are, we can just write them out ourselves before we write the rest of the file.
 
 ```{code-block} python
 :emphasize-lines: 13,22

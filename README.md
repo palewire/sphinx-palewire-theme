@@ -69,12 +69,12 @@ upper bound on Sphinx versions.
 Install the locked development tools and run the same checks used in CI:
 
 ```bash
-uv sync --all-groups
-uv run pre-commit run --all-files
-uv run python -m unittest discover -s tests
-uv run sphinx-build -W -b html docs docs/_build/html
-uv run sphinx-build -W -b linkcheck docs docs/_build/linkcheck
+make install
+make verify
 ```
+
+Run `make help` for the full list of commands. See [CONTRIBUTING.md](CONTRIBUTING.md)
+and [RELEASING.md](RELEASING.md) for more.
 
 The layout tests in `tests/test_browser.py` open the built theme in Google Chrome
 through Playwright. They are skipped if Chrome is not installed.
