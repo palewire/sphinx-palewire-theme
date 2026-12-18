@@ -69,7 +69,8 @@ class BrowserTestCase(unittest.TestCase):
         narrow_source.mkdir()
         (narrow_source / "conf.py").write_text(NARROW_CONFIG)
         (narrow_source / "index.rst").write_text(
-            "Title\n=====\n\nSome body text.\n\n.. code-block:: python\n\n    print(1)\n"
+            "Title\n=====\n\nSome body text.\n\n"
+            ".. code-block:: python\n\n    print(1)\n"
         )
         cls.urls = {}
         cls.servers = []
