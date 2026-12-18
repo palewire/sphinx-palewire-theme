@@ -15,7 +15,6 @@ requires-python = ">=3.9"
 dependencies = [
     "Sphinx",
     "click>=8",
-    'exceptiongroup; python_version<"3.11"',
 ]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
@@ -49,6 +48,7 @@ palewire = ["*.html", "*.conf", "static/*.css", "static/*.css_t"]
 [dependency-groups]
 dev = [
     "myst-parser",
+    "playwright>=1.60.0",
     "pre-commit",
     "ruff",
     "sphinx-autobuild",
