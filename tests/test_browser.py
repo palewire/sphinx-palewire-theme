@@ -76,7 +76,15 @@ class BrowserTestCase(unittest.TestCase):
         for name, source in [("wide", WIDE_FIXTURE), ("narrow", narrow_source)]:
             output = root / name
             subprocess.run(
-                [sys.executable, "-m", "sphinx", "-b", "html", str(source), str(output)],
+                [
+                    sys.executable,
+                    "-m",
+                    "sphinx",
+                    "-b",
+                    "html",
+                    str(source),
+                    str(output),
+                ],
                 check=True,
                 capture_output=True,
                 text=True,
@@ -115,7 +123,9 @@ class BrowserTestCase(unittest.TestCase):
         page.route(
             "**/*",
             lambda route: (
-                route.continue_() if route.request.url.startswith(base) else route.abort()
+                route.continue_()
+                if route.request.url.startswith(base)
+                else route.abort()
             ),
         )
         page.goto(base + page_name)
@@ -158,10 +168,18 @@ class LayoutTests(BrowserTestCase):
         for width, visible in [(800, False), (975, False), (976, True), (1400, True)]:
             with self.subTest(width=width):
                 page = self.open_page("wide", "guide.html", width)
-                self.assertEqual(page.locator("div.sphinxsidebar").is_visible(), visible)
+                self.assertEqual(
+                    page.locator("div.sphinxsidebar").is_visible(), visible
+                )
 
     def test_menu_button_shows_only_on_small_screens(self) -> None:
-        for width, visible in [(375, True), (550, True), (551, False), (875, False), (1100, False)]:
+        for width, visible in [
+            (375, True),
+            (550, True),
+            (551, False),
+            (875, False),
+            (1100, False),
+        ]:
             with self.subTest(width=width):
                 page = self.open_page("narrow", "index.html", width)
                 button = page.locator(".nav-menu-toggle")
