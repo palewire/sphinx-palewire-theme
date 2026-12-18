@@ -1,0 +1,4 @@
+sphinxcontrib
+venv
+uv
+palewi

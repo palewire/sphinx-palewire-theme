@@ -103,7 +103,7 @@ c = 1000
 
 Floats are a fancy name for numbers with decimal points in
 them. They are declared the same way as integers but have some
-idiosyncracies you don't need to worry about for now.
+idiosyncrasies you don't need to worry about for now.
 
 ```python
 a = 1.1
@@ -138,7 +138,7 @@ my_list[2]
 "c"
 ```
 
-You can also extract a range of values by specifiying the first and last
+You can also extract a range of values by specifying the first and last
 positions you want to retrieve with a colon in between them, like this:
 
 ```python
