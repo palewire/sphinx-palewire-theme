@@ -148,6 +148,47 @@ class ThemeApiReferenceTests(unittest.TestCase):
         self.assertIn("dl.field-list", stylesheet)
 
 
+class ThemeMediumWidthTests(unittest.TestCase):
+    """Verify the main content stays aligned with the header at medium widths."""
+
+    def test_main_content_matches_header_width_between_breakpoints(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            project_directory = Path(temporary_directory) / "project"
+            output_directory = Path(temporary_directory) / "output"
+            project_directory.mkdir()
+            (project_directory / "conf.py").write_text(
+                "\n".join(
+                    [
+                        f"html_theme_path = [{str(REPOSITORY_ROOT)!r}]",
+                        'html_theme = "palewire"',
+                        'html_theme_options = {"nosidebar": True}',
+                    ]
+                )
+            )
+            (project_directory / "index.rst").write_text("Title\n=====\n\nBody.\n")
+            subprocess.run(
+                [
+                    sys.executable,
+                    "-m",
+                    "sphinx",
+                    "-W",
+                    "-b",
+                    "html",
+                    str(project_directory),
+                    str(output_directory),
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            stylesheet = (output_directory / "_static" / "palewire.css").read_text()
+
+        self.assertIn(
+            "@media screen and (min-width: 876px) and (max-width: 975px)", stylesheet
+        )
+        self.assertIn("div.document div.bodywrapper", stylesheet)
+
+
 class ThemeInitializerTests(unittest.TestCase):
     """Verify the starter configuration command."""
 
