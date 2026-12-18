@@ -7,30 +7,33 @@ this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-17
+
 ### Added
 
 - Add browser layout tests that open the built theme in Chrome at ten window
   widths ([#32]).
 - Add a `Makefile` with the checks that CI runs, `CHANGELOG.md`, `RELEASING.md`,
-  `SECURITY.md` and `CONTRIBUTING.md`.
-- Add actionlint, zizmor, detect-secrets and codespell to the pre-commit checks.
+  `SECURITY.md` and `CONTRIBUTING.md` ([#33]).
+- Add actionlint, zizmor, detect-secrets and codespell to the pre-commit checks
+  ([#33]).
 
 ### Changed
 
-- Require Python 3.11 or newer. The tests now run on Python 3.11 through 3.14.
+- Require Python 3.11 or newer. The tests now run on Python 3.11 through 3.14 ([#33]).
 - Rename the `dar_gray` theme option to `dark_gray`. Sites that set `dar_gray`
   in `html_theme_options` need to rename it ([#32]).
 - Use one set of breakpoints in the stylesheet. The 875 pixel width no longer
   overlaps itself ([#32]).
 - Rewrite the README to start with the quick start and the `init` command
   ([#32]).
-- Turn off uv caching and stop checkout from keeping credentials in CI.
+- Turn off uv caching and stop checkout from keeping credentials in CI ([#33]).
 
 ### Fixed
 
 - Load the Libre Franklin and IBM Plex Mono web fonts. Their `@import` lines came
   after other rules, so browsers ignored them ([#32]).
-- Fix typos in the tutorial documentation.
+- Fix typos in the tutorial documentation ([#33]).
 
 ### Removed
 
@@ -88,7 +91,8 @@ this project follows [Semantic Versioning](https://semver.org/).
 Earlier releases are listed on the
 [GitHub Releases page](https://github.com/palewire/sphinx-palewire-theme/releases).
 
-[Unreleased]: https://github.com/palewire/sphinx-palewire-theme/compare/0.1.12...HEAD
+[Unreleased]: https://github.com/palewire/sphinx-palewire-theme/compare/0.2.0...HEAD
+[0.2.0]: https://github.com/palewire/sphinx-palewire-theme/compare/0.1.12...0.2.0
 [0.1.12]: https://github.com/palewire/sphinx-palewire-theme/compare/0.1.11...0.1.12
 [0.1.11]: https://github.com/palewire/sphinx-palewire-theme/compare/0.1.10...0.1.11
 [0.1.10]: https://github.com/palewire/sphinx-palewire-theme/compare/0.1.9...0.1.10
@@ -96,6 +100,7 @@ Earlier releases are listed on the
 [0.1.8]: https://github.com/palewire/sphinx-palewire-theme/compare/0.1.7...0.1.8
 [0.1.7]: https://github.com/palewire/sphinx-palewire-theme/compare/0.1.6...0.1.7
 [0.1.6]: https://github.com/palewire/sphinx-palewire-theme/compare/0.1.5...0.1.6
+[#33]: https://github.com/palewire/sphinx-palewire-theme/pull/33
 [#32]: https://github.com/palewire/sphinx-palewire-theme/pull/32
 [#31]: https://github.com/palewire/sphinx-palewire-theme/pull/31
 [#30]: https://github.com/palewire/sphinx-palewire-theme/issues/30
