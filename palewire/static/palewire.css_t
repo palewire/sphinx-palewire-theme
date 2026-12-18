@@ -310,6 +310,15 @@ div.body {
     }
 }
 
+/* Between the two breakpoints the header row stays at the narrow page width,
+   so keep the main content at the same width and centered to match it. */
+@media screen and (min-width: 876px) and (max-width: {{ theme_wide_page_width }}) {
+    div.document div.bodywrapper {
+        max-width: {{ theme_narrow_page_width }};
+        margin: 0 auto;
+    }
+}
+
 @media screen and (max-width: 875px) {
     div.body, div.footer {
         min-height: 0;
