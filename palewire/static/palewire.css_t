@@ -1,3 +1,10 @@
+{#- Breakpoints, in pixels. The wide breakpoint is the wide_page_width option. -#}
+{%- set tablet_px = 875 -%}
+{%- set phone_px = 550 -%}
+/* FONTS (an @import only works before every other rule) */
+@import url('https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@400;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&display=swap');
+
 /* RESET */
 /*
 Copyright (c) 2008, Yahoo! Inc. All rights reserved.
@@ -96,7 +103,7 @@ figure {margin: 0; padding: 0;}
     margin-right: 0px;
   }
 
-  @media handheld, only screen and (max-width: 875px) {
+  @media handheld, only screen and (max-width: {{ tablet_px }}px) {
     body {
       -webkit-text-size-adjust: none;
     }
@@ -133,13 +140,6 @@ figure {margin: 0; padding: 0;}
     }
 }
 
-/* FONTS */
-@import url('https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@400;700;800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&display=swap');
-
-/* BASE STYLES */
-@import url("basic.css");
-
 /* BODY ELEMENTS */
 body {
     font-family: {{ theme_font_family }};
@@ -147,7 +147,7 @@ body {
     background-color: {{ theme_base_bg  }};
     text-align: left;
 }
-@media (max-width: 875px) {
+@media (max-width: {{ tablet_px }}px) {
     body {
         font-size: 0.85em;
     }
@@ -188,7 +188,7 @@ div.sphinxsidebar {
 
 div.sphinxsidebar a,
 div.sphinxsidebar a:visited {
-  color: {{ theme_dar_gray }};
+  color: {{ theme_dark_gray }};
   text-decoration: none;
 }
 
@@ -264,7 +264,7 @@ div.sphinxsidebar form.search input[type="text"] {
   min-width: 0;
   width: auto;
   padding: 0.45em 0.5em;
-  border: 1px solid {{ theme_dar_gray }};
+  border: 1px solid {{ theme_dark_gray }};
   border-radius: 0;
   background-color: {{ theme_base_bg }};
   color: {{ theme_base_text }};
@@ -312,14 +312,14 @@ div.body {
 
 /* Between the two breakpoints the header row stays at the narrow page width,
    so keep the main content at the same width and centered to match it. */
-@media screen and (min-width: 876px) and (max-width: {{ theme_wide_page_width }}) {
+@media screen and (min-width: {{ tablet_px + 1 }}px) and (max-width: {{ theme_wide_page_width }}) {
     div.document div.bodywrapper {
         max-width: {{ theme_narrow_page_width }};
         margin: 0 auto;
     }
 }
 
-@media screen and (max-width: 875px) {
+@media screen and (max-width: {{ tablet_px }}px) {
     div.body, div.footer {
         min-height: 0;
         padding: 0 20px;
@@ -359,7 +359,7 @@ div.document.wide .nav {
 .nav .shingle a:hover {
     color: #686868;
 }
-@media (max-width: 875px) {
+@media (max-width: {{ tablet_px }}px) {
     .nav .shingle {
         float: left;
         margin-bottom: 5px;
@@ -383,7 +383,7 @@ div.document.wide .nav {
     font-size: 0.9em;
     font-weight: 300;
 }
-@media (max-width: 550px) {
+@media (max-width: {{ phone_px }}px) {
     .nav > .row {
         display: flex;
         align-items: center;
@@ -602,7 +602,7 @@ pre, code {
     overflow-y: hidden;
     overflow-x: auto;
 }
-@media (max-width: 875px) {
+@media (max-width: {{ tablet_px }}px) {
     pre, code {
         font-size: 0.85em;
     }
@@ -692,7 +692,7 @@ div.footer {
     padding-top: 0.5em;
 }
 
-@media screen and (max-width: 875px) {
+@media screen and (max-width: {{ tablet_px }}px) {
     div.footer {
         width: auto;
         font-size: 0.65em;
@@ -724,7 +724,7 @@ dl.class > dt {
     line-height: 1.4;
     overflow-wrap: anywhere;
 }
-@media (max-width: 875px) {
+@media (max-width: {{ tablet_px }}px) {
     dl.py > dt,
     dl.function > dt,
     dl.class > dt {
@@ -754,13 +754,13 @@ em.property {
 }
 
 .sig-prename {
-    color: {{ theme_dar_gray }};
+    color: {{ theme_dark_gray }};
 }
 
 em.property,
 .sig-param .default_value {
     font-style: normal;
-    color: {{ theme_dar_gray }};
+    color: {{ theme_dark_gray }};
 }
 
 /* Keep long parameter lists readable. */
@@ -825,7 +825,7 @@ dl.field-list > dt {
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: {{ theme_dar_gray }};
+    color: {{ theme_dark_gray }};
     padding-top: 0.25em;
 }
 
@@ -843,7 +843,7 @@ dl.field-list > dd ul {
     list-style: none;
 }
 
-@media (max-width: 550px) {
+@media (max-width: {{ phone_px }}px) {
     dl.field-list {
         display: block;
     }
@@ -902,7 +902,7 @@ table.docutils .right {
   text-align: right;
 }
 
-@media (max-width: 875px) {
+@media (max-width: {{ tablet_px }}px) {
   table.docutils thead th {
       white-space: nowrap;
   }
@@ -974,7 +974,7 @@ nav#rellinks li.next {
     padding-bottom: 0.375em;
 }
 
-@media screen and (min-width: 875px) {
+@media screen and (min-width: {{ tablet_px + 1 }}px) {
     .hide-desktop {
         display: none;
     }

@@ -1,22 +1,41 @@
 A Sphinx theme for sites hosted at [palewi.re](https://palewi.re/).
 
-## Installation
+## Quick start
 
-Install the theme with pipenv:
+Install the theme with [uv](https://docs.astral.sh/uv/), then create a minimal Sphinx configuration:
 
 ```bash
-pipenv install palewire-sphinx-theme
+uv add sphinx-palewire-theme
+uvx sphinx-palewire-theme init
 ```
 
-Then, in your Sphinx project's `conf.py` file, add the following line:
+The initializer asks for the site metadata and creates `conf.py`. It enables
+the `palewire` extension, which supplies the standard sidebar and canonical
+URL defaults. Use `--layout narrow` for a single-column site or
+`--navigation minimal` to hide the sidebar.
+
+For an existing configuration, add these settings:
 
 ```python
+extensions = ["palewire"]
+
 html_theme = "palewire"
+html_baseurl = "https://palewi.re/docs/my-site/"
+palewire_layout = "wide"
+palewire_navigation = "sidebar"
 ```
 
-## Configuration
+You can also install it with pip:
 
-The theme supports two different layouts, a "wide" layout and a "narrow" layout. The wide layout that includes a sidebar is the default. You can switch to the narrow single-column layout by adding the following line to your `conf.py` file:
+```bash
+pip install sphinx-palewire-theme
+```
+
+## Manual configuration
+
+The quick start settings above are all most sites need. The options below are for setting things up by hand.
+
+The theme has two layouts, "wide" and "narrow". The wide layout, which includes a sidebar, is the default. To switch to the narrow single-column layout, set `palewire_layout = "narrow"` or, without the extension, add this to your `conf.py` file:
 
 ```python
 html_theme_options = {
@@ -45,31 +64,6 @@ configuration of this setting is explained by the [Sphinx documentation](https:/
 The theme supports the current Sphinx search form markup. It does not set an
 upper bound on Sphinx versions.
 
-## Quick start
-
-Install the theme, then create a minimal Sphinx configuration:
-
-```bash
-uv add sphinx-palewire-theme
-uvx sphinx-palewire-theme init
-```
-
-The initializer asks for the site metadata and creates `conf.py`. It enables
-the `palewire` extension, which supplies the standard sidebar and canonical
-URL defaults. Use `--layout narrow` for a single-column site or
-`--navigation minimal` to hide the sidebar.
-
-For an existing configuration, add these settings:
-
-```python
-extensions = ["palewire"]
-
-html_theme = "palewire"
-html_baseurl = "https://palewi.re/docs/my-site/"
-palewire_layout = "wide"
-palewire_navigation = "sidebar"
-```
-
 ## Development
 
 Install the locked development tools and run the same checks used in CI:
@@ -81,3 +75,6 @@ uv run python -m unittest discover -s tests
 uv run sphinx-build -W -b html docs docs/_build/html
 uv run sphinx-build -W -b linkcheck docs docs/_build/linkcheck
 ```
+
+The layout tests in `tests/test_browser.py` open the built theme in Google Chrome
+through Playwright. They are skipped if Chrome is not installed.
