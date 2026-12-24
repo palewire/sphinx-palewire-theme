@@ -1,10 +1,11 @@
 # Contributing
 
 Clone the repository and move into the directory. Install the locked
-development dependencies:
+development dependencies (in a new worktree, `make bootstrap` also links the
+agent skills):
 
 ```sh
-make install
+make bootstrap
 ```
 
 Install pre-commit to run quick automatic fixes against your work:
