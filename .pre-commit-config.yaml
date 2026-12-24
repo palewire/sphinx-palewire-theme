@@ -1,6 +1,9 @@
 default_language_version:
   python: python3.11
 
+default_install_hook_types: [pre-commit, pre-push]
+default_stages: [pre-commit]
+
 repos:
   - repo: 'https://github.com/pre-commit/pre-commit-hooks'
     rev: v6.0.0
@@ -17,6 +20,9 @@ repos:
       - id: check-json
       - id: mixed-line-ending
       - id: check-ast
+      - id: debug-statements
+      - id: check-shebang-scripts-are-executable
+      - id: check-executables-have-shebangs
       - id: check-merge-conflict
       - id: detect-private-key
       - id: forbid-submodules
@@ -72,4 +78,8 @@ repos:
         name: Check Python static types
         entry: uv run ty check
         language: system
+        types: [python]
         pass_filenames: false
+        require_serial: true
+        stages: [pre-push]
+        always_run: true

@@ -12,3 +12,8 @@ docs/_build
 .pytest_cache/
 .ruff_cache/
 .ty/
+
+# Local agent and worktree files
+.claude/
+.env
+.env.worktree

@@ -3,17 +3,41 @@
 UV ?= uv
 # Set UV_PYTHON to run a target on one Python version, for example UV_PYTHON=3.12.
 UV_PYTHON ?=
-RUN = $(UV) run --locked $(if $(UV_PYTHON),--python $(UV_PYTHON))
+PYTHON ?= python3
+# uv stops with "No environment file found" when UV_ENV_FILE names a file that
+# does not exist (common in a fresh worktree). Skip dotenv loading only when the
+# file uv would read is missing; a file that exists is always used.
+ENV_FILE := $(or $(UV_ENV_FILE),.env)
+EMPTY :=
+SPACE := $(EMPTY) $(EMPTY)
+ENV_FILE_ESCAPED := $(subst $(SPACE),\$(SPACE),$(ENV_FILE))
+NO_ENV_FILE = $(if $(wildcard $(ENV_FILE_ESCAPED)),,--no-env-file)
+RUN = $(UV) run --locked $(NO_ENV_FILE) $(if $(UV_PYTHON),--python $(UV_PYTHON))
 
-.PHONY: help install check verify diff-check lint format-check format fix type-check workflow-check test docs docs-check linkcheck serve-docs build package-check hooks clean
+.PHONY: help bootstrap link-skills prune-worktrees suppression-check install check verify diff-check lint format-check format fix type-check workflow-check test docs docs-check linkcheck serve-docs build package-check hooks clean
 
 help: ## Show available commands
 	@awk 'BEGIN {FS = ":.*## "}; /^[a-zA-Z0-9_-]+:.*## / {printf "%-16s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
+bootstrap: ## Prepare this checkout and install locked dependencies
+	$(PYTHON) scripts/worktree_bootstrap.py --uv "$(UV)"
+	$(MAKE) link-skills
+
+link-skills: ## Link .claude/skills to .github/skills so Claude Code finds the project skills
+	@if [ -e .claude/skills ] && [ ! -L .claude/skills ]; then \
+		echo ".claude/skills is a real folder, not a link. Move it aside first (keep any skills you wrote there), then run make link-skills again." >&2; \
+		exit 1; \
+	fi
+	mkdir -p .claude
+	ln -sfn ../.github/skills .claude/skills
+
+prune-worktrees: ## List finished worktrees that are safe to remove (ARGS=--apply removes them)
+	$(PYTHON) scripts/worktree_prune.py $(ARGS)
+
 install: ## Install the locked development dependencies
 	$(UV) sync --all-groups --locked $(if $(UV_PYTHON),--python $(UV_PYTHON))
 
-check: diff-check lint format-check type-check workflow-check ## Run the fast checks that change nothing
+check: diff-check lint format-check type-check workflow-check suppression-check ## Run the fast checks that change nothing
 
 verify: check test docs-check build package-check ## Run every check that CI runs
 
@@ -38,6 +62,9 @@ type-check: ## Check static types with ty
 
 workflow-check: ## Audit GitHub Actions workflows with zizmor
 	$(RUN) zizmor .github/workflows
+
+suppression-check: ## Fail if lint or type-check suppressions grew past the baseline
+	$(RUN) python scripts/check_suppression_inventory.py
 
 test: ## Run the tests (the browser tests need Google Chrome)
 	$(RUN) python -m unittest discover -s tests
